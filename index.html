@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiceRing - AI Voice Receptionist for Service Businesses</title>
+<meta name="description" content="ServiceRing answers your business calls, books jobs, and sends SMS updates - an AI voice receptionist for HVAC and other service contractors.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Service<span>Ring</span></a>
+  <nav>
+    <a href="#product">Product</a>
+    <a href="#optin">SMS Updates</a>
+    <a href="#contact">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main id="top">
+
+<section>
+  <div class="pill">Early access &middot; for HVAC &amp; home-service contractors</div>
+  <h1>Your business answers every call, even when you can't.</h1>
+  <p class="lead">ServiceRing is an AI voice receptionist for service businesses. It answers your phone, books jobs, and keeps you and your customers updated by text message - so a call to your business never goes unanswered.</p>
+  <p>ServiceRing is a new product in early access.</p>
+</section>
+
+<section id="product">
+  <h2>What ServiceRing does</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">&#128222;</div>
+      <h3>Answers calls</h3>
+      <p>When a customer calls your business number, ServiceRing picks up, greets them, and understands what they need - a new job, a reschedule, or a question.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128197;</div>
+      <h3>Books jobs</h3>
+      <p>ServiceRing takes the job details - name, address, issue, preferred time - and books it, so you start the day with a schedule instead of a voicemail box.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128172;</div>
+      <h3>Texts you and your customers</h3>
+      <p>You get an SMS summary of each booking and can control ServiceRing by text. Customers can receive appointment confirmations and reminders by SMS too.</p>
+    </div>
+  </div>
+  <h3>How it works</h3>
+  <ul>
+    <li>Your business number is connected to ServiceRing.</li>
+    <li>ServiceRing answers calls with your business name and the instructions you give it.</li>
+    <li>Bookings and call summaries arrive by SMS. You stay in control and can adjust how it responds.</li>
+    <li>Customers who opt in get appointment confirmations and reminders by text.</li>
+  </ul>
+</section>
+
+<section id="optin">
+  <h2>SMS updates and opt-in</h2>
+  <p>ServiceRing sends text messages only to people who have opted in: business owners who want booking alerts and control by SMS, and their customers who agree to receive appointment confirmations and reminders. We do not send marketing texts to people who have not asked for them.</p>
+  <p>Below is the SMS consent step used when a business owner signs up for ServiceRing early access:</p>
+  <form id="optin-form">
+    <label for="phone">Mobile number</label>
+    <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+    <div class="consent">
+      <input type="checkbox" id="sms-consent" name="sms-consent">
+      <p>You are subscribing to ServiceRing for appointment and service notification messages. Consent is not a condition of purchase. Reply STOP to opt out at any time, or HELP for help. Message and data rates may apply. Message frequency may vary. See our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+    <button type="submit" id="optin-btn" disabled>Sign up for SMS updates</button>
+    <p id="form-note">Thank you. ServiceRing is in early access. Your consent choice is shown for review purposes on this page; SMS notifications begin when onboarding opens, and no messages will be sent before then.</p>
+  </form>
+  <p class="fineprint" style="margin-top:10px;">The consent checkbox above is never pre-checked. You can withdraw consent at any time by replying STOP to any ServiceRing message.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Questions about ServiceRing, early access, or your messages:</p>
+    <p>Email: <a href="mailto:manikandan@manikandanl.me">manikandan@manikandanl.me</a></p>
+    <p>For help with ServiceRing text messages, reply HELP to any message or email us. To stop texts, reply STOP.</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p>ServiceRing &middot; <a href="mailto:manikandan@manikandanl.me">manikandan@manikandanl.me</a></p>
+  <p><a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a> <a href="#optin">SMS Opt-in</a></p>
+</footer>
+<script>
+  var cb = document.getElementById('sms-consent');
+  var btn = document.getElementById('optin-btn');
+  cb.addEventListener('change', function(){ btn.disabled = !cb.checked; });
+  document.getElementById('optin-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-note').style.display = 'block';
+  });
+</script>
+</body>
+</html>
