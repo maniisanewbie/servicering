@@ -56,46 +56,33 @@
   <p>Every message is about a call ServiceRing answered for your business. Two examples, exactly as they arrive:</p>
   <div class="sample">
     <span class="label">New booking</span>
-    <p>ServiceRing: New booking - AC repair, Tue 2:00 PM, Maria Gomez, 14 Pine St. Reply HELP for help, STOP to stop.</p>
+    <p>ServiceRing: New booking - AC repair, Tue 2:00 PM, Maria Gomez, 14 Pine St. Reply STOP to opt out.</p>
   </div>
   <div class="sample">
     <span class="label">Call summary</span>
-    <p>ServiceRing: Call summary - 3m 10s, no booking. Caller asked for a furnace quote, will call back next week. Reply HELP for help, STOP to stop.</p>
+    <p>ServiceRing: Call summary - 3m 10s, no booking. Caller asked for a furnace quote, will call back next week. Reply STOP to opt out.</p>
   </div>
   <p>Nothing else goes out on this number: no marketing, no promotions, nothing about anything other than your own business's calls.</p>
-  <p>Two-way texting is the other half of the program. Replies to this number are how you will ask the assistant what came in today and confirm a booking. That part is not switched on yet, and this page will say so until it is. Until then the number only sends messages, and STOP and START still work.</p>
+  <p>The assistant does not hold conversations on this number yet. What the number does read is START and STOP, because those two words are how you switch your alerts on and off. Talking to the assistant by text is a later step, and this page will say so until it is switched on.</p>
 </section>
 
 <section id="optin">
   <h2>How you opt in</h2>
-  <p>Two steps, both with you:</p>
+  <p>Two things, in this order.</p>
   <div class="steps two">
     <div class="step">
-      <h3>You give us your number</h3>
-      <p>You tell us your own mobile number when we set your shop up.</p>
+      <h3>You text START</h3>
+      <p>From your own mobile, text START to +1 877 690 0871. That is what switches owner alerts on for your number, and it is the only thing that does. Nothing is sent to you before it.</p>
     </div>
     <div class="step">
-      <h3>You confirm in writing</h3>
-      <p>You confirm you want the texts, using the button below or in the message where you gave us the number.</p>
+      <h3>We keep the record</h3>
+      <p>We also keep a written record of your consent: the message where you gave us your number, or an email you send us. It sits alongside your START. It does not replace it.</p>
     </div>
   </div>
-  <p style="margin-top:22px;">We keep that confirmation on file with the number, and it is what we check before anything is sent. No number is added without it.</p>
-
-  <form id="owner-optin-form" novalidate>
-    <label for="business">Business name</label>
-    <input type="text" id="business" name="business" placeholder="Gomez Heating &amp; Air" autocomplete="organization" required>
-
-    <label for="phone">Your mobile number</label>
-    <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" required>
-
-    <div class="consent">
-      <input type="checkbox" id="owner-sms-consent" name="owner-sms-consent">
-      <p>Text me ServiceRing owner alerts at this number. I run this business and this is my own mobile number. Consent is not a condition of buying ServiceRing. Message frequency varies with your call volume. Message and data rates may apply. Reply STOP to stop, HELP for help.</p>
-    </div>
-    <button type="submit" id="owner-optin-btn" disabled>Opt in to owner texts</button>
-    <p id="form-note">Your email app should now be open with your business name, your number and the wording above already filled in. Send that message and your consent is on record against the number. Texts start once your shop is set up, and you can stop them at any time by replying STOP.</p>
-  </form>
-  <p class="fineprint" style="margin-top:10px;">The consent box is never pre-ticked. The button opens your email with your details and the exact wording filled in, addressed to manikandan@manikandanl.me; sending that email records your consent against the number.</p>
+  <div class="card" style="margin-top:22px;">
+    <p><strong>We only text a number that has texted START.</strong> Reply STOP to any message and the texts stop on that number. Reply START to switch them back on.</p>
+  </div>
+  <p style="margin-top:16px;">For our records you can email your business name and mobile number to <a href="mailto:manikandan@manikandanl.me?subject=ServiceRing%20owner%20SMS%20opt-in%20record">manikandan@manikandanl.me</a>. That email is the written record we keep. The START text is what turns the messages on.</p>
 </section>
 
 <section>
@@ -140,35 +127,5 @@
   <p>ServiceRing &middot; Anna Nagar, Chennai, Tamil Nadu 600101, India &middot; <a href="mailto:manikandan@manikandanl.me">manikandan@manikandanl.me</a></p>
   <p><a href="index.html">Home</a> <a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a> <a href="index.html#optin">SMS Opt-in</a></p>
 </footer>
-<script>
-  var cb = document.getElementById('owner-sms-consent');
-  var btn = document.getElementById('owner-optin-btn');
-  var form = document.getElementById('owner-optin-form');
-  var note = document.getElementById('form-note');
-  cb.addEventListener('change', function(){ btn.disabled = !cb.checked; });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if (!cb.checked) { return; }
-    var biz = document.getElementById('business').value.trim();
-    var num = document.getElementById('phone').value.trim();
-    if (!biz) { document.getElementById('business').focus(); return; }
-    if (!num) { document.getElementById('phone').focus(); return; }
-
-    var body = 'ServiceRing owner SMS opt-in\n\n'
-      + 'Business name: ' + biz + '\n'
-      + 'My mobile number: ' + num + '\n\n'
-      + 'Text me ServiceRing owner alerts at this number. I run this business and this is my own mobile number. '
-      + 'Consent is not a condition of buying ServiceRing. Message frequency varies with my call volume. '
-      + 'Message and data rates may apply. Reply STOP to stop, HELP for help.\n\n'
-      + 'Sent from the ServiceRing owner opt-in page on ' + new Date().toLocaleDateString() + '.';
-
-    window.location.href = 'mailto:manikandan@manikandanl.me'
-      + '?subject=' + encodeURIComponent('ServiceRing owner SMS opt-in')
-      + '&body=' + encodeURIComponent(body);
-
-    note.style.display = 'block';
-  });
-</script>
 </body>
 </html>
